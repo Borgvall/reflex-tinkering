@@ -4,7 +4,6 @@
   inputs = {
     reflex-platform.url = "github:reflex-frp/reflex-platform";
     reflex-platform.flake = false;
-    # We follow the nixpkgs version used by reflex-platform to ensure compatibility
     flake-utils.url = "github:numtide/flake-utils";
   };
 
