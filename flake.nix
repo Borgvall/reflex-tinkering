@@ -29,12 +29,16 @@
           });
         in
         {
-          # Packages
-          packages.default = project.ghc.reflex-tinkering;
-          packages.ghcjs = project.ghcjs.reflex-tinkering;
+          packages = {
+            default = project.ghc.reflex-tinkering;
+            ghcjs = project.ghcjs.reflex-tinkering;
+          };
           
-          # DevShells - Using the shell property directly from reflex-platform's project
-          devShells.default = project.shell;
+          devShells = {
+            # We explicitly call the shell for the GHC compiler
+            default = project.shell.ghc;
+            ghcjs = project.shell.ghcjs;
+          };
         });
     in
     perSystem;
