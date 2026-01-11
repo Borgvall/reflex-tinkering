@@ -11,16 +11,13 @@
   outputs = { self, reflex-platform, flake-utils }:
     flake-utils.lib.eachDefaultSystem (system:
       let
-        # Use the platform's internal nixpkgs
         reflex = import reflex-platform { inherit system; };
-        pkgs = reflex.nixpkgs;
         
         project = reflex.project ({ pkgs, ... }: {
           packages = {
             reflex-tinkering = ./.;
           };
           shellToolOverrides = self: super: {
-            # Now cabal-install comes from the same pkgs as the platform
             cabal-install = pkgs.haskellPackages.cabal-install;
           };
           shells = {
