@@ -8,4 +8,5 @@ main = mainWidget $ do
   tweetBox <- textAreaElement def
   el "div" $ do
     el "strong" $ text "Preview: "
-    dynText $ value tweetBox
+    el "h1" $ do
+      dynText $ value tweetBox
