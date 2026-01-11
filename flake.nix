@@ -3,7 +3,8 @@
 
   inputs = {
     reflex-platform.url = "github:reflex-frp/reflex-platform";
-    nixpkgs.follows = "reflex-platform/nixpkgs";
+    reflex-platform.flake = false;
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
   };
 
   outputs = { self, nixpkgs, reflex-platform }:
@@ -12,7 +13,9 @@
       perSystem = nixpkgs.lib.genAttrs supportedSystems (system:
         let
           pkgs = import nixpkgs { inherit system; };
-          rp = reflex-platform.project.${system} ({ pkgs, ... }: {
+          reflex = import reflex-platform { inherit system; };
+          
+          project = reflex.project ({ pkgs, ... }: {
             packages = {
               reflex-tinkering = ./.;
             };
@@ -26,14 +29,12 @@
           });
         in
         {
-          packages.default = rp.ghc.reflex-tinkering;
-          packages.ghcjs = rp.ghcjs.reflex-tinkering;
-          devShells.default = rp.shell {
-            useWarp = true;
-          };
-          devShells.ghcjs = rp.shell {
-            compiler = "ghcjs";
-          };
+          # Packages
+          packages.default = project.ghc.reflex-tinkering;
+          packages.ghcjs = project.ghcjs.reflex-tinkering;
+          
+          # DevShells - Using the shell property directly from reflex-platform's project
+          devShells.default = project.shell;
         });
     in
     perSystem;
