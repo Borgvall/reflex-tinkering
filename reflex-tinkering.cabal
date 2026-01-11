@@ -1,0 +1,20 @@
+cabal-version:      2.4
+name:               reflex-tinkering
+version:            0.1.0.0
+synopsis:           Reflex-DOM tinkering project
+license:            MIT
+author:             User
+category:           Web
+
+executable reflex-tinkering
+    main-is:          Main.hs
+    build-depends:    base >= 4.12 && < 5,
+                      reflex-dom,
+                      data-default,
+                      text
+    hs-source-dirs:   .
+    default-language: Haskell2010
+    default-extensions:
+        OverloadedStrings
+        RecursiveDo
+        ScopedTypeVariables
