@@ -4,21 +4,23 @@
   inputs = {
     reflex-platform.url = "github:reflex-frp/reflex-platform";
     reflex-platform.flake = false;
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    # We follow the nixpkgs version used by reflex-platform to ensure compatibility
     flake-utils.url = "github:numtide/flake-utils";
   };
 
-  outputs = { self, nixpkgs, reflex-platform, flake-utils }:
+  outputs = { self, reflex-platform, flake-utils }:
     flake-utils.lib.eachDefaultSystem (system:
       let
-        pkgs = import nixpkgs { inherit system; };
+        # Use the platform's internal nixpkgs
         reflex = import reflex-platform { inherit system; };
+        pkgs = reflex.nixpkgs;
         
         project = reflex.project ({ pkgs, ... }: {
           packages = {
             reflex-tinkering = ./.;
           };
           shellToolOverrides = self: super: {
+            # Now cabal-install comes from the same pkgs as the platform
             cabal-install = pkgs.haskellPackages.cabal-install;
           };
           shells = {
