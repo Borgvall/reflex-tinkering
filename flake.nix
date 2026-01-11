@@ -10,6 +10,8 @@
   outputs = { self, nixpkgs, reflex-platform }:
     let
       supportedSystems = [ "x86_64-linux" "x86_64-darwin" "aarch64-linux" "aarch64-darwin" ];
+      
+      # Wir berechnen die Werte für jedes System
       perSystem = nixpkgs.lib.genAttrs supportedSystems (system:
         let
           pkgs = import nixpkgs { inherit system; };
@@ -35,11 +37,13 @@
           };
           
           devShells = {
-            # We explicitly call the shell for the GHC compiler
-            default = project.shell.ghc;
-            ghcjs = project.shell.ghcjs;
+            default = project.ghc.reflex-tinkering.env;
+            ghcjs = project.ghcjs.reflex-tinkering.env;
           };
         });
     in
-    perSystem;
+    {
+      packages = nixpkgs.lib.mapAttrs (system: data: data.packages) perSystem;
+      devShells = nixpkgs.lib.mapAttrs (system: data: data.devShells) perSystem;
+    };
 }
