@@ -1,12 +1,11 @@
-{-# LANGUAGE OverloadedStrings #-}
+import Passwd
 
 import Reflex.Dom
 import Data.Default (def)
 
 main :: IO ()
 main = mainWidget $ do
-  tweetBox <- textAreaElement def
+  el "h1" $ text "Password Checker"
+  passwdBox <- textAreaElement def
   el "div" $ do
-    el "strong" $ text "Preview: "
-    el "h1" $ do
-      dynText $ value tweetBox
+    dynText $ (explain . passwdValidity) <$> value passwdBox

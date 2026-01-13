@@ -8,6 +8,7 @@ category:           Web
 
 executable reflex-tinkering
     main-is:          Main.hs
+    other-modules:    Passwd
     build-depends:    base >= 4.12 && < 5,
                       reflex-dom,
                       data-default,
