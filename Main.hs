@@ -7,5 +7,9 @@ main :: IO ()
 main = mainWidget $ do
   el "h1" $ text "Password Checker"
   passwdBox <- textAreaElement def
+  let validity = passwdValidity <$> value passwdBox
+      passwdIsValid = (ValidPasswd ==) <$> validity
   el "div" $ do
-    dynText $ (explain . passwdValidity) <$> value passwdBox
+    dyn_ $ ffor passwdIsValid $ \isValid -> if (not isValid)
+      then dynText $ explain <$> validity
+      else blank
