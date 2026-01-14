@@ -23,10 +23,7 @@ main = mainWidget $ do
             else "Passwords are different."
 
 passwdWidget baseConfig = do
-  el "div" $ do
-    toggleE <- button "Show/Hide"
-    isVisibleDyn <- toggle False toggleE
-
+  el "div" $ mdo
     let initialAttrs = 
           "type" =: "password" <> 
           "class" =: "password-input"
@@ -35,4 +32,9 @@ passwdWidget baseConfig = do
         passwordConfig = baseConfig
           & inputElementConfig_elementConfig . elementConfig_initialAttributes .~ initialAttrs
           & inputElementConfig_elementConfig . elementConfig_modifyAttributes .~ modifyAttrsE
-    inputElement passwordConfig
+    input <- inputElement passwordConfig
+
+    toggleE <- button "Show/Hide"
+    isVisibleDyn <- toggle False toggleE
+
+    pure input
