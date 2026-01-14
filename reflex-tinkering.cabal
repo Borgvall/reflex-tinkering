@@ -3,7 +3,7 @@ name:               reflex-tinkering
 version:            0.1.0.0
 synopsis:           Reflex-DOM tinkering project
 license:            MIT
-author:             User
+author:             Johannes Röhl
 category:           Web
 
 executable reflex-tinkering
