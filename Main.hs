@@ -18,4 +18,6 @@ main = mainWidget $ do
         passwdRepeatBox <- textAreaElement def
         let passwdsAreEqual = (==) <$> value passwdRepeatBox <*> passwd
         el "div" $ do
-          dynText $ (\areEqual -> if areEqual then "Passwords are equal." else "Passwords are different.") <$> passwdsAreEqual
+          dynText $ ffor passwdsAreEqual $ \areEqual -> if areEqual
+            then "Passwords are equal."
+            else "Passwords are different."
