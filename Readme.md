@@ -31,7 +31,7 @@ To use the binary cache and speed up the build process, it is recommended to fol
 
 The flake provides two primary build environments:
 
-1. **GHCJS (Recommended)**: Compiles the project to JavaScript for the browser.
+1. **GHCJS**: Compiles the project to JavaScript for the browser.
 ```shell
 nix build .#ghcjs
 # Open the resulting application
@@ -40,6 +40,10 @@ xdg-open result/bin/reflex-tinkering.jsexe/index.html
 ```
 
 
-2. **Default**: Builds a `jsaddle-warp` server (Note: Currently known as non-functional in this environment).
+2. **Default**: Builds a `jsaddle-warp` server:
+```shell
+nix run
+```
+Open [localhost:3003](http://localhost:3003) in your browser (Note: Currently known not to work with Firefox).
 
 *Note: Building via `cabal-install` may work but is currently untested.*
