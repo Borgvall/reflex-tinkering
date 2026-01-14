@@ -21,5 +21,18 @@ main = mainWidget $ do
           dynText $ ffor passwdsAreEqual $ \areEqual -> if areEqual
             then "Passwords are equal."
             else "Passwords are different."
-  where
-    passwdWidget def = textAreaElement def
+
+passwdWidget baseConfig = do
+  el "div" $ do
+    toggleE <- button "Show/Hide"
+    isVisibleDyn <- toggle False toggleE
+
+    let initialAttrs = 
+          "type" =: "password" <> 
+          "class" =: "password-input"
+        modifyAttrsE = ffor (updated isVisibleDyn) $ \visible ->
+          "type" =: Just (if visible then "text" else "password")
+        passwordConfig = baseConfig
+          & inputElementConfig_elementConfig . elementConfig_initialAttributes .~ initialAttrs
+          & inputElementConfig_elementConfig . elementConfig_modifyAttributes .~ modifyAttrsE
+    inputElement passwordConfig
